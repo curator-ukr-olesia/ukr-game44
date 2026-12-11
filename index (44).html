@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Різдвяний квест «Орфографія»</title>
+<meta name="claude:search" content="Інтерактивний різдвяний квест з української мови для 5 класу на тему орфографії: правопис е-и, апостроф і м’який знак, спрощення та подовження приголосних. Учні проходять чотири станції з тестами, вставлянням букв і слів, пошуком зайвого й помилок за 35 хвилин. Святий Миколай дарує подарунки, а ельфи пояснюють кожну відповідь. Схоже на гру-квест або святкову інтерактивну вікторину.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: святкова, тепла, дитяча, але чітка — як класна гра на дошці.
+   IDEA: різдвяна листівка-мапа: зимове село з чотирма хатинками-станціями.
+   PICTURE: Святий Миколай з мішком на засніженому пагорбі, ельфи на станціях.
+   COLOUR and TYPE: різдвяний червоний, ялинкова зелень, золото; Lobster + Nunito.
+   LAYOUT: шапка-сцена, мапа станцій, ігрове поле завдань, фінал із грамотою. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101a);--card:light-dark(#fff,#241a27);--soft:light-dark(#fdf1ee,#2e2131);--ink:light-dark(#22161c,#f7eef0);--mut:light-dark(#6d5a61,#c4b1b8);--red:#b3122e;--red2:#7d0b20;--pine:light-dark(#11643f,#4cc38a);--gold:#f2b630;--line:light-dark(#ecdcd8,#3d2d40);--ok:light-dark(#0f7a45,#5fd69b);--bad:light-dark(#c0122f,#ff7088)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lobster,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:900;box-shadow:0 4px 0 var(--red2);transition:transform .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.btn.alt{background:var(--pine);box-shadow:0 4px 0 #0a3d26}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="elf" viewBox="0 0 100 110">
+  <path d="M18 62 4 50 22 52Z M82 62 96 50 78 52Z" fill="#f2c3a5"/>
+  <ellipse cx="50" cy="64" rx="30" ry="28" fill="#f6d3ba"/>
+  <path d="M18 54Q50 -30 84 54Z" fill="currentColor"/>
+  <path d="M16 52h70v10H16z" fill="#fff" rx="5"/>
+  <circle cx="58" cy="6" r="8" fill="#fff"/>
+  <circle cx="40" cy="66" r="4" fill="#2a1a22"/><circle cx="60" cy="66" r="4" fill="#2a1a22"/>
+  <circle cx="41.5" cy="64.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="64.5" r="1.3" fill="#fff"/>
+  <circle cx="32" cy="76" r="5" fill="#f59aa0" opacity=".6"/><circle cx="68" cy="76" r="5" fill="#f59aa0" opacity=".6"/>
+  <path d="M41 79q9 8 18 0" stroke="#7a2733" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M26 92 50 104 74 92 74 110 26 110Z" fill="currentColor"/>
+  <path d="M38 94 50 104 62 94" stroke="#f2b630" stroke-width="4" fill="none"/>
+ </symbol>
+ <symbol id="candy" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#f2b630" stroke="#b07b00" stroke-width="1"/></symbol>
+</svg>
+
+<style>
+.hero{background:radial-gradient(circle at 80% 20%,#d8263f 0,#b3122e 45%,#7d0b20 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px 0 0;background-image:radial-gradient(#fff 1.6px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:70px 70px,40px 40px;background-position:0 0,20px 15px;opacity:.55;animation:snow 14s linear infinite;pointer-events:none}
+@keyframes snow{to{transform:translateY(200px)}}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .sub{font-family:Lobster,serif;font-size:clamp(22px,3vw,30px);color:var(--gold);margin:8px 0 14px}
+.hero p{max-width:56ch;margin:0 0 18px;font-size:17px}
+.startbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.startbox input{font:inherit;font-size:16px;min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #fff;background:rgba(255,255,255,.95);color:#22161c;flex:1 1 220px;max-width:320px}
+.startbox .btn{background:var(--gold);color:#3d2500;box-shadow:0 4px 0 #a87400}
+.scene{width:100%;max-height:420px}
+.rules{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px;opacity:.95}
+.rules b{color:var(--gold)}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.scene{max-height:280px;order:-1}}
+</style>
+<header class="hero band">
+ <div class="wrap hgrid">
+  <div>
+   <h1>Різдвяний квест</h1>
+   <div class="sub">«Орфографічна завірюха» · 5 клас</div>
+   <p>Хуртовина розсипала подарунки Святого Миколая по п’яти станціях орфографії. Виконуйте завдання, слухайте підказки ельфів — і за кожну станцію Миколай вручить вам подарунок!</p>
+   <div class="startbox" id="startbox">
+    <input id="team" maxlength="40" placeholder="Назва команди або ваше ім’я" aria-label="Назва команди">
+    <button class="btn" id="startBtn">Почати квест · 35 хв</button>
+   </div>
+   <div class="rules"><span><b>5</b> станцій</span><span><b>65</b> завдань</span><span><b>★</b> зірочка за кожну правильну відповідь</span><span>подарунок від Миколая за кожну станцію</span></div>
+  </div>
+  <svg class="scene" viewBox="0 0 360 330" role="img" aria-label="Святий Миколай з мішком подарунків">
+   <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9f5"/></linearGradient></defs>
+   <circle cx="300" cy="50" r="26" fill="#fff4c9" opacity=".9"/>
+   <path d="M0 270Q120 225 360 262V330H0Z" fill="url(#hill)"/>
+   <g fill="#0f5132"><path d="M30 262l22-58 22 58Z"/><path d="M36 232l16-42 16 42Z"/><rect x="48" y="262" width="8" height="12" fill="#5a3a1e"/></g>
+   <g fill="#11643f"><path d="M300 270l24-64 24 64Z"/><path d="M306 238l18-46 18 46Z"/><rect x="320" y="270" width="8" height="10" fill="#5a3a1e"/></g>
+   <circle cx="44" cy="240" r="3" fill="#f2b630"/><circle cx="60" cy="226" r="3" fill="#fff"/><circle cx="316" cy="250" r="3" fill="#f2b630"/><circle cx="330" cy="226" r="3" fill="#fff"/>
+   <!-- мішок -->
+   <path d="M228 278c-30 0-38-50-14-78l-6-12h40l-6 12c26 28 18 78-14 78Z" fill="#8a5a2b"/>
+   <path d="M210 190h38" stroke="#f2b630" stroke-width="6" stroke-linecap="round"/>
+   <rect x="214" y="168" width="18" height="18" fill="#1f8f5a"/><rect x="232" y="160" width="16" height="26" fill="#2f7fd1"/>
+   <path d="M223 168v18M240 160v26" stroke="#f2b630" stroke-width="3"/>
+   <!-- Миколай -->
+   <path d="M108 290l20-130h76l20 130Z" fill="#c8102e"/>
+   <path d="M166 160v130" stroke="#f2b630" stroke-width="12"/>
+   <path d="M108 290h116" stroke="#f2b630" stroke-width="8"/>
+   <path d="M160 176l6 6 6-6M160 210l6 6 6-6M160 244l6 6 6-6" stroke="#c8102e" stroke-width="3" fill="none"/>
+   <ellipse cx="166" cy="118" rx="30" ry="32" fill="#f6d3ba"/>
+   <path d="M136 120q30 110 60 0q-6 30-30 30t-30-30Z" fill="#fff"/>
+   <path d="M150 132q16-10 32 0q-16 8-32 0Z" fill="#f4f4f4"/>
+   <circle cx="155" cy="112" r="3.5" fill="#2a1a22"/><circle cx="177" cy="112" r="3.5" fill="#2a1a22"/>
+   <path d="M150 104q6-4 11 0M171 104q6-4 11 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <circle cx="166" cy="122" r="5" fill="#eaa58a"/>
+   <path d="M134 92l6-40q26-24 52 0l6 40Z" fill="#fff"/>
+   <path d="M134 92h64" stroke="#f2b630" stroke-width="8"/>
+   <path d="M166 54v32M156 66h20" stroke="#f2b630" stroke-width="5"/>
+   <!-- рука і посох -->
+   <path d="M108 220q-10-26 4-50" stroke="#c8102e" stroke-width="20" fill="none" stroke-linecap="round"/>
+   <path d="M98 300V120q0-26 22-26 14 0 14 14" stroke="#f2b630" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <circle cx="104" cy="200" r="10" fill="#f6d3ba"/>
+   <path d="M222 214q20-20 4-40" stroke="#c8102e" stroke-width="20" fill="none" stroke-linecap="round"/>
+   <circle cx="224" cy="186" r="10" fill="#f6d3ba"/>
+   <!-- ельф -->
+   <use href="#elf" x="252" y="214" width="56" height="62" color="#1f8f5a"/>
+  </svg>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--pine);color:#fff;padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+.bar .st{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-weight:900}
+.bar svg{width:20px;height:20px;vertical-align:-4px}
+.clock{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.25);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.clock.low{background:var(--gold);color:#3d2500}
+@media(min-width:601px){:root[data-theme=dark] .bar{background:#0f3d28}}
+</style>
+<div class="bar hidden" id="bar"><div class="wrap">
+ <div class="st"><span id="tname">Команда</span><span class="clock" id="clock">35:00</span></div>
+ <div class="st"><span><svg><use href="#candy"/></svg> <span id="stars">0</span> зірочок</span><span>Подарунків: <span id="gifts">0</span>/5</span></div>
+</div></div>
+
+<style>
+.map h2{font-size:clamp(32px,4vw,44px);margin-bottom:6px}
+.map .lead{color:var(--mut);margin:0 0 22px}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.stc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.stc .top{display:flex;gap:12px;align-items:center}
+.stc svg.e{width:64px;height:70px;flex:none}
+.stc h3{font-size:24px}
+.stc .who{font-size:14px;color:var(--mut)}
+.prog{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd76e);border-radius:999px}
+.stc .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.stc .gift{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.stc .gift svg{width:38px;height:38px;flex:none}
+.stc.done{border-color:var(--gold)}
+.stc .btn{margin-top:auto}
+.lock{filter:grayscale(1);opacity:.45}
+</style>
+<main id="mapView" class="band map hidden"><div class="wrap">
+ <h2>Мапа зимового села</h2>
+ <p class="lead">Обирайте будь-яку станцію. Проходьте всі завдання — і Святий Миколай принесе подарунок.</p>
+ <div class="stations" id="stations"></div>
+ <p style="margin-top:22px"><button class="btn alt" id="finishBtn">Завершити квест і отримати грамоту</button></p>
+</div></main>
+
+<style>
+.play .head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.play .head svg{width:74px;height:82px;flex:none}
+.play .head h2{font-size:clamp(28px,4vw,40px)}
+.play .head .who{color:var(--mut);font-size:15px}
+.back{background:none;border:2px solid var(--line);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 16px;font-weight:700;margin-left:auto}
+details.rule{background:var(--soft);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+details.rule summary{font-weight:900;cursor:pointer;min-height:28px}
+details.rule p{margin:8px 0 0}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--gold)}.dots i.c{outline:3px solid var(--red);outline-offset:1px}
+.task{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.task .q{font-weight:900;font-size:19px;margin:0 0 16px}
+.task .q small{display:block;font-weight:700;color:var(--mut);font-size:14px;margin-bottom:4px}
+.grow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.grow:first-of-type{border-top:0}
+.word{font-size:24px;font-weight:900;letter-spacing:.02em;min-width:9ch}
+.blank{display:inline-block;min-width:1.3em;border-bottom:3px solid var(--red);text-align:center;color:var(--red);margin:0 1px}
+.ch{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-height:44px;min-width:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:18px}
+.opt.sel{border-color:var(--red);background:var(--red);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:transparent;color:var(--bad);text-decoration:line-through}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opts .opt{text-align:left;font-size:17px;font-weight:700}
+.sent{font-size:21px;line-height:2.3}
+.sent .ch{display:inline-flex;vertical-align:middle;gap:6px}
+.sent .opt{font-size:17px;min-height:40px;padding:4px 12px}
+.words{display:flex;flex-wrap:wrap;gap:8px;font-size:21px}
+.words .opt{font-size:20px}
+.mark{font-size:15px;font-weight:900;margin-left:4px}
+.mark.y{color:var(--ok)}.mark.n{color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.elfsay{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;margin-top:18px;align-items:start}
+.elfsay svg{width:64px;height:70px}
+.bub{background:var(--soft);border-radius:4px 20px 20px 20px;padding:12px 16px;border:2px solid var(--line)}
+.bub b.y{color:var(--ok)}.bub b.n{color:var(--bad)}
+.bub ul{margin:6px 0 0;padding-left:20px}.bub li{margin:3px 0}
+.fx{display:inline-block;font-weight:900;color:var(--ok)}
+@media(max-width:600px){.word{font-size:21px;min-width:0}.grow{gap:8px 14px}.sent{font-size:18px;line-height:2.2}.opt{padding:8px 12px}.task .q{font-size:17px}.play .head svg{width:56px;height:62px}.back{margin-left:0}.elfsay{grid-template-columns:44px minmax(0,1fr)}.elfsay svg{width:44px;height:50px}.bar{font-size:15px}.mbox{padding:18px}}
+</style>
+<section id="playView" class="band play hidden"><div class="wrap">
+ <div class="head"><svg id="pElf"><use href="#elf"/></svg><div><h2 id="pName"></h2><div class="who" id="pWho"></div></div><button class="back" id="backBtn">← До мапи</button></div>
+ <details class="rule"><summary>Підказка ельфа: правило</summary><p id="pRule"></p></details>
+ <div class="dots" id="dots"></div>
+ <div class="task" id="task"></div>
+</div></section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(30,6,14,.72);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--card);border-radius:26px;max-width:520px;width:100%;padding:26px;text-align:center;border:4px solid var(--gold);animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.mbox h3{font-size:32px;color:var(--red);margin-bottom:8px}
+:root[data-theme=dark] .mbox h3{color:#ff8a9c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mbox h3{color:#ff8a9c}}
+.mbox svg.g{width:130px;height:130px}
+.mbox p{margin:8px 0 16px}
+</style>
+<div class="modal hidden" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<style>
+.final{background:linear-gradient(180deg,var(--bg),var(--soft))}
+.cert{max-width:860px;margin:0 auto;background:var(--card);border:6px double var(--gold);border-radius:24px;padding:clamp(20px,4vw,40px);text-align:center}
+.cert h2{font-size:clamp(34px,5vw,52px);color:var(--red)}
+:root[data-theme=dark] .cert h2{color:#ff8a9c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cert h2{color:#ff8a9c}}
+.cert .nm{font-family:Lobster,serif;font-size:clamp(28px,4vw,40px);margin:10px 0}
+.big{font-size:clamp(44px,8vw,72px);font-weight:900;color:var(--pine);line-height:1}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.glist div{background:var(--soft);border-radius:16px;padding:10px;font-weight:700;font-size:15px}
+.glist svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:16px}
+.tbl td,.tbl th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+</style>
+<section id="finalView" class="band final hidden"><div class="cert" id="cert"></div></section>
+
+<script>
+{
+const S=[
+{name:'Е чи И?',elf:'Ельф Орфик',hat:'#1f8f5a',gift:['Кришталева сніжинка','#3aa0e0'],
+rule:'Ненаголошені [е] та [и] в корені перевіряємо наголосом: змінюємо слово або добираємо спільнокореневе так, щоб сумнівний звук став наголошеним: зима — зИми, село — сЕла. У групах -ере-, -еле- між приголосними пишемо е (берег, шелест), а в групах -ри-, -ли- між приголосними — и (тривога, глибокий, блищати).',
+tasks:[
+{t:'gaps',q:'Встав е або и. Перевір наголосом!',o:['е','и'],it:[['з★мовий','и','зИми, зИмно'],['с★ло','е','сЕла'],['в★чірній','е','вЕчір'],['т★пло','е','тЕплий'],['л★сиця','и','лИс']]},
+{t:'mc',q:'Яке слово є перевірним для «в_сна»?',o:['весняний','вЕсни','навесні','весна'],a:1,e:'Перевірне слово — те, де сумнівний звук під наголосом: вЕсни. Отже, весна пишемо з е.'},
+{t:'gaps',q:'Зимові слова: встав е або и',o:['е','и'],it:[['с★ниця','и','сИній'],['з★мля','е','зЕмлі'],['ш★рокий','и','шИрше'],['д★рев’яний','е','дЕрево'],['т★хенько','и','тИхо']]},
+{t:'odd',q:'Знайди зайве: у трьох словах пропущено е, а в одному — и',o:['в_сна','т_пло','з_мовий','с_стра'],a:2,e:'Зимовий — від зИми, тут и. В інших словах е: вЕсни, тЕплий, сЕстри.'},
+{t:'mc',q:'У якому рядку в усіх словах пишемо е?',o:['с_ло, т_пло, в_чірній','з_ма, с_стра, т_пло','ш_рокий, л_сиця, ж_ття','в_селий, с_ниця, з_мля'],a:0,e:'сЕла, тЕплий, вЕчір — у всіх трьох е. В інших рядках «сховалося» и: зИми, шИрше, сИній.'},
+{t:'sent',q:'Встав пропущені слова, записані без помилок',s:'Над ★ засяяла ★ зоря.',o:[['силом','селом'],['вичірня','вечірня']],a:['селом','вечірня'],e:'сЕла → селом; вЕчір → вечірня.'},
+{t:'gaps',q:'Групи -ере-, -еле-, -ри-, -ли-: встав е або и',o:['е','и'],it:[['тр★вога','и','у групі -ри- між приголосними пишемо и'],['бл★щати','и','група -ли-: блищати, блиск'],['бер★г','е','група -ере-: берег, бережок'],['ш★лест','е','група -еле-: шелест, шелестіти'],['гл★бокий','и','група -ли-: глибокий, глибина']]},
+{t:'mc',q:'Чому в слові «життя» пишемо и?',o:['Бо пишемо так, як чуємо','Перевіряємо: жИти, жИв','Це слово-виняток','Після ж завжди пишемо и'],a:1,e:'Перевіряємо наголосом: жИти, жИв — тож і в слові «життя» пишемо и.'},
+{t:'bugs',q:'Ельфи поспішали й зробили 2 помилки. Натисни на слова з помилками!',w:['Систра','і','брат','несли','типленькі','рукавички','через','зимовий','ліс'],bad:{0:'Сестра',4:'тепленькі'},e:'сЕстри → сестра; тЕплий → тепленькі.'},
+{t:'odd',q:'Знайди зайве: у трьох словах пропущено и, а в одному — е',o:['ж_ття','т_хенько','с_ниця','з_лений'],a:3,e:'Зелений — від зЕлень, тут е. Інші: жИти, тИхо, сИній.'},
+{t:'mc',q:'У якому слові допущено помилку?',o:['веселий','синиця','зимля','широкий'],a:2,e:'зЕмлі → правильно земля.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Висела','синиця','сіла','на','дирев’яний','паркан'],bad:{0:'Весела',4:'дерев’яний'},e:'вЕсело → весела; дЕрево → дерев’яний.'},
+{t:'sent',q:'Обери правильно записані слова',s:'Ми ★ казку біля ★ ялинки.',o:[['читаємо','четаємо'],['зиленої','зеленої']],a:['читаємо','зеленої'],e:'чИтанка → читаємо; зЕлень → зеленої.'}
+]},
+{name:'Апостроф і Ь',elf:'Ельфійка Іскорка',hat:'#c8102e',gift:['Золотий дзвіночок','#f2b630'],
+rule:'Апостроф пишемо перед я, ю, є, ї: після б, п, в, м, ф (м’ята, п’ять), після р у кінці складу (бур’ян, подвір’я), після префіксів на приголосний (з’їсти, під’їзд). Не пишемо, коли перед б, п, в, м, ф у корені є інший приголосний, крім р (свято, цвях), і коли р м’який на початку складу (рясний). Ь пишемо після м’яких д, т, з, с, ц, л, н у кінці слова чи складу (день, олень, сьогодні) та в суфіксах -еньк-, -оньк-, -цьк-, -зьк-, -ськ- (маленький, козацький). Не пишемо після ж, ч, ш, щ, б, п, в, м, ф, р у кінці слова (ніч, сім, лікар), між н і ч, ж, ш (кінчик) та після н перед -ськ- (український).',
+tasks:[
+{t:'gaps',q:'Апостроф чи нічого?',o:['’','—'],it:[['м★ята','’','після м перед я'],['св★ято','—','перед в стоїть с — апостроф не пишемо'],['п★ять','’','після п перед я'],['бур★ян','’','р у кінці складу'],['р★ясний','—','р м’який, стоїть на початку складу']]},
+{t:'gaps',q:'М’який знак чи нічого?',o:['ь','—'],it:[['олен★','ь','м’який н у кінці слова'],['ніч★','—','після ч ь не пишемо'],['с★огодні','ь','перед о м’який с позначаємо ь'],['кін★чик','—','між н і ч ь не пишемо'],['сім★','—','після м ь не пишемо']]},
+{t:'mc',q:'У якому слові апостроф НЕ пишеться?',o:['м_ясо','св_ято','п_єса','бур_ян'],a:1,e:'У слові «свято» перед в стоїть с (інший приголосний), тому апостроф не потрібен.'},
+{t:'gaps',q:'Апостроф, ь чи нічого?',o:['’','ь','—'],it:[['з★їзд','’','після префікса з- перед ї'],['сім★я','’','після м перед я'],['л★он','ь','перед о м’який л позначаємо ь'],['цв★ях','—','перед в стоїть ц — апостроф не пишемо'],['подвір★я','’','р у кінці складу']]},
+{t:'odd',q:'Знайди зайве: у якому слові ь НЕ потрібен?',o:['ден_','кін_','сіл_','ніч_'],a:3,e:'У слові «ніч» м’якого знака немає: після ч він не пишеться. В інших словах ь є.'},
+{t:'mc',q:'Чому в слові «з’їсти» пишемо апостроф?',o:['Він стоїть після б, п, в, м, ф','Він стоїть після префікса, що закінчується на приголосний','Він стоїть після р у кінці складу','Бо так вимовляємо'],a:1,e:'з- — префікс, що закінчується на приголосний. Перед я, ю, є, ї після такого префікса пишемо апостроф: з’їсти, роз’їзд.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Миколай','приніс','мьячі','і','свьяткові','цукерки'],bad:{2:'м’ячі',4:'святкові'},e:'Після м перед я — апостроф: м’ячі. У слові «святкові» перед в стоїть с — ні апострофа, ні ь.'},
+{t:'odd',q:'Знайди зайве: у якому слові апостроф НЕ потрібен?',o:['пір_я','бур_ян','подвір_я','р_ясний'],a:3,e:'У слові «рясний» р м’який і стоїть на початку складу — апостроф не пишемо. В інших словах р у кінці складу — з апострофом.'},
+{t:'gaps',q:'Суфікси! Ь чи нічого?',o:['ь','—'],it:[['мален★кий','ь','суфікс -еньк- пишемо з ь'],['україн★ський','—','після н перед -ськ- ь не пишемо'],['сніжин★ка','—','звук [н] тут твердий — без ь'],['тихен★ко','ь','суфікс -еньк-'],['козац★кий','ь','суфікс -цьк- пишемо з ь']]},
+{t:'mc',q:'У якому рядку в усіх словах пишемо ь?',o:['ден_, олен_, с_огодні','ніч_, кін_, піс_ня','лікар_, сіл_, тин_','кін_чик, бат_ко, тон_ший'],a:0,e:'День, олень, сьогодні — скрізь ь. В інших рядках є слова без ь: ніч, пісня, лікар, тин, кінчик, тонший.'},
+{t:'sent',q:'Встав правильно записані слова',s:'Біля ★ стоїть ★ ялинка.',o:[['підїзду','під’їзду'],['маленька','маленка']],a:['під’їзду','маленька'],e:'Префікс під- + їзд → під’їзду (апостроф). Суфікс -еньк- пишемо з ь: маленька.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['На','подвірьї','стояли','санки','і','веселий','олен'],bad:{1:'подвір’ї',6:'олень'},e:'р у кінці складу перед ї — апостроф: подвір’ї. Олень — м’який н у кінці слова, пишемо ь.'},
+{t:'mc',q:'Обери правильне написання',o:['тьм’яний','тьмяний','тмяний','т’мяний'],a:1,e:'Перед м стоїть інший приголосний (т) — апостроф не пишемо. Звук [т’] м’який, тож ставимо ь: тьмяний.'}
+]},
+{name:'Спрощення приголосних',elf:'Ельф Сніжок',hat:'#2f7fd1',gift:['Чарівний ліхтарик','#e85d2a'],
+rule:'У групах приголосних -ждн-, -здн-, -стл-, -стн-, -скн- один звук випадає і на письмі не позначається: тиждень → тижневий, проїзд → проїзний, щастя → щасливий, честь → чесний, блиск → блиснути. Винятки (букву пишемо): кістлявий, пестливий, хвастливий, зап’ястний, хворостняк, шістнадцять.',
+tasks:[
+{t:'gaps',q:'Т чи нічого?',o:['т','—'],it:[['щас★ливий','—','щастя → щасливий: т випадає'],['чес★ний','—','честь → чесний'],['радіс★ний','—','радість → радісний'],['кіс★лявий','т','виняток! кістлявий'],['корис★ний','—','користь → корисний']]},
+{t:'mc',q:'Яка буква «загубилася» у слові «тижневий» (від «тиждень»)?',o:['ж','д','н','т'],a:1,e:'У групі -ждн- випадає д: тиждень → тижневий.'},
+{t:'gaps',q:'Д, т, к чи нічого?',o:null,it:[['проїз★ний','—','проїзд → проїзний: д випадає',['д','—']],['шіс★надцять','т','виняток! шістнадцять',['т','—']],['блис★нути','—','блиск → блиснути: к випадає',['к','—']],['облас★ний','—','область → обласний',['т','—']],['хвас★ливий','т','виняток! хвастливий',['т','—']]]},
+{t:'odd',q:'Знайди зайве слово',o:['щасливий','чесний','кістлявий','радісний'],a:2,e:'Кістлявий — виняток: т у ньому зберігається. В інших словах відбулося спрощення.'},
+{t:'mc',q:'Від слова «якість» утвори прикметник',o:['якістний','якісний','якісьний','якістьний'],a:1,e:'У групі -стн- т випадає: якість → якісний.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Щастливий','тиждень','перед','святом','був','радістним'],bad:{0:'Щасливий',5:'радісним'},e:'щастя → щасливий; радість → радісним. В обох словах т випадає.'},
+{t:'mc',q:'Яке слово — виняток (спрощення немає)?',o:['чесний','корисний','пестливий','радісний'],a:2,e:'Пестливий — виняток, т пишемо. Чесний, корисний, радісний — зі спрощенням.'},
+{t:'sent',q:'Встав правильно записані слова',s:'Ельфи взяли ★ квитки й поїхали на ★ свято.',o:[['проїзні','проїздні'],['радістне','радісне']],a:['проїзні','радісне'],e:'проїзд → проїзні (д випадає); радість → радісне (т випадає).'},
+{t:'odd',q:'Знайди зайве слово',o:['проїзний','тижневий','обласний','шістнадцять'],a:3,e:'Шістнадцять — виняток, т зберігається. В інших словах звук випав.'},
+{t:'gaps',q:'Ще трішки! Т, к чи нічого?',o:null,it:[['тис★нути','—','тиск → тиснути',['к','—']],['заздріс★ний','—','заздрість → заздрісний',['т','—']],['пес★ливий','т','виняток! пестливий',['т','—']],['зап’яс★ний','т','виняток! зап’ястний',['т','—']],['пристрас★ний','—','пристрасть → пристрасний',['т','—']]]},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Шіснадцять','корисних','подарунків','приніс','хвасливий','ельф'],bad:{0:'Шістнадцять',4:'хвастливий'},e:'Обидва слова — винятки: шістнадцять, хвастливий. Т у них пишемо.'},
+{t:'mc',q:'У якому рядку в усіх словах відбулося спрощення?',o:['щасливий, чесний, тижневий','кістлявий, радісний, обласний','шістнадцять, корисний, проїзний','хвастливий, пестливий, якісний'],a:0,e:'Щасливий (щастя), чесний (честь), тижневий (тиждень). В інших рядках є винятки.'},
+{t:'mc',q:'Будь ___ — і Миколай тебе не забуде! Обери слово.',o:['честним','чесним','чесьним'],a:1,e:'честь → чесний, чесним: т випадає, а ь не пишемо.'}
+]},
+{name:'Подовження приголосних',elf:'Ельфійка Зірочка',hat:'#8a3fc7',gift:['Медовий пряник','#a8662b'],
+rule:'Подовжуються м’які д, т, з, с, ц, л, н, ж, ч, ш, коли стоять між двома голосними: в іменниках середнього роду на -я (життя, знання, весілля, обличчя), в орудному відмінку однини жіночого роду (ніччю, сіллю, тінню), у деяких інших словах (суддя, стаття, Ілля, ллю). На письмі позначаємо двома буквами. Якщо перед ними стоїть інший приголосний — подовження немає: щастя, листя, радістю.',
+tasks:[
+{t:'gaps',q:'Одна буква чи дві?',o:null,it:[['жи★я','тт','між голосними: життя',['тт','т']],['зна★я','нн','знання',['нн','н']],['весі★я','лл','весілля',['лл','л']],['обли★я','чч','обличчя',['чч','ч']],['щас★я','т','перед т стоїть с — подовження немає',['тт','т']]]},
+{t:'mc',q:'Подовження приголосних відбувається, коли вони стоять…',o:['між двома голосними','після іншого приголосного','тільки в кінці слова','тільки в дієсловах'],a:0,e:'Подовження буває між двома голосними: життя, ніччю. Після приголосного його немає.'},
+{t:'gaps',q:'Орудний відмінок (ким? чим?): одна буква чи дві?',o:null,it:[['ні★ю','чч','ніч → ніччю',['чч','ч']],['сі★ю','лл','сіль → сіллю',['лл','л']],['ті★ю','нн','тінь → тінню',['нн','н']],['радіс★ю','т','перед т стоїть с — без подовження',['тт','т']],['мі★ю','дд','мідь → міддю',['дд','д']]]},
+{t:'odd',q:'Знайди зайве слово',o:['життя','гілля','щастя','взуття'],a:2,e:'У слові «щастя» подовження немає: перед т стоїть с. В інших словах — подовжені приголосні.'},
+{t:'mc',q:'У якому відмінку подовжуються приголосні в словах ніч, сіль, тінь?',o:['у називному','у родовому','в орудному','у кличному'],a:2,e:'В орудному відмінку (ким? чим?): ніччю, сіллю, тінню.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Святкове','весіля','принесло','багато','щасття'],bad:{1:'весілля',4:'щастя'},e:'весілля — подовження між голосними (лл). Щастя — перед т стоїть с, тому одна т.'},
+{t:'odd',q:'Знайди зайве слово',o:['ніччю','тінню','сіллю','радістю'],a:3,e:'Радістю — перед т стоїть с, тому тт не пишемо. В інших словах — подовження.'},
+{t:'gaps',q:'Одна буква чи дві?',o:null,it:[['воло★я','сс','волосся',['сс','с']],['узбере★я','жж','узбережжя',['жж','ж']],['су★я','дд','суддя',['дд','д']],['ста★я','тт','стаття',['тт','т']],['гі★я','лл','гілля',['лл','л']]]},
+{t:'mc',q:'У якому слові НЕМАЄ подовження?',o:['життя','весілля','листя','знання'],a:2,e:'У слові «листя» перед т стоїть с, тому подовження немає.'},
+{t:'sent',q:'Встав правильно записані слова',s:'Миколай подарував дітям ★ і побажав ★ .',o:[['знаня','знання'],['щастя','щасття']],a:['знання','щастя'],e:'знання — нн між голосними; щастя — одна т, бо перед нею с.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Миколай','приніс','знаня','і','радісттю','наповнив','серця'],bad:{2:'знання',4:'радістю'},e:'знання — подовжене нн. Радістю — після с подовження немає.'},
+{t:'mc',q:'Обери рядок, де всі слова записано правильно',o:['життя, обличчя, ніччю','житя, обличя, нічю','життя, обличчя, радісттю','щасття, лисття, сіллю'],a:0,e:'Життя, обличчя, ніччю — подовження між голосними. Радістю, щастя, листя пишемо з однією т.'},
+{t:'sent',q:'Встав правильно записані слова',s:'Пізньою ★ засяяло вогниками ★ ялинки.',o:[['нічю','ніччю'],['гілля','гіля']],a:['ніччю','гілля'],e:'ніч → ніччю (орудний відмінок); гілля — подовження між голосними.'}
+]},
+{name:'Узагальнення',elf:'Ельф Мудрик',hat:'#d99a00',gift:['Різдвяна зірка','#d6336c'],
+rule:'Тут зустрічаються всі чотири орфограми! Е чи И — перевіряємо наголосом (зима — зИми). Апостроф — після б, п, в, м, ф, після р у кінці складу та після префікса перед я, ю, є, ї (м’ята, бур’ян, з’їсти). Ь — після м’яких д, т, з, с, ц, л, н (день, сьогодні), але не після ж, ч, ш, щ, б, п, в, м, ф, р (ніч, сім). Спрощення — у групах -ждн-, -здн-, -стл-, -стн- (щасливий, чесний), крім винятків (кістлявий, шістнадцять). Подовження — м’які приголосні між голосними (життя, ніччю), але після іншого приголосного його немає (щастя, радістю).',
+tasks:[
+{t:'gaps',q:'Мікс орфограм: встав пропущене',o:null,it:[['з★мовий','и','е чи и: зИми',['е','и']],['м★ячик','’','апостроф після м перед я',['’','ь','—']],['щас★ливий','—','спрощення: щастя → щасливий',['т','—']],['жи★я','тт','подовження між голосними',['тт','т']],['олен★','ь','м’який н у кінці слова',['ь','—']]]},
+{t:'mc',q:'Яке правило «працює» у слові «тижневий»?',o:['правопис е-и','спрощення приголосних','подовження приголосних','апостроф'],a:1,e:'тиждень → тижневий: у групі -ждн- д випадає. Це спрощення.'},
+{t:'odd',q:'Знайди зайве: у трьох словах одна й та сама орфограма',o:['знання','весілля','щасливий','обличчя'],a:2,e:'Знання, весілля, обличчя — подовження приголосних. Щасливий — спрощення.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Сьогодні','Миколай','приніс','мячі','і','радістні','листівки'],bad:{3:'м’ячі',5:'радісні'},e:'м’ячі — апостроф після м перед я; радісні — спрощення (радість → радісні).'},
+{t:'sent',q:'Встав правильно записані слова',s:'Над ★ сяяла ★ зірка.',o:[['силом','селом'],['маленка','маленька']],a:['селом','маленька'],e:'сЕла → селом; суфікс -еньк- пишемо з ь: маленька.'},
+{t:'mc',q:'У якому рядку всі слова записано правильно?',o:['сьогодні, щасливий, життя','сьогодні, щастливий, життя','сьогодні, щасливий, житя','согодні, щасливий, життя'],a:0,e:'сьогодні — ь перед о; щасливий — спрощення; життя — подовження.'},
+{t:'gaps',q:'Мікс орфограм: встав пропущене',o:null,it:[['в★селий','е','вЕсело',['е','и']],['бур★ян','’','р у кінці складу',['’','ь','—']],['ні★ю','чч','ніч → ніччю: подовження',['чч','ч']],['чес★ний','—','честь → чесний: спрощення',['т','—']],['кін★чик','—','між н і ч ь не пишемо',['ь','—']]]},
+{t:'mc',q:'Яка орфограма у слові «сіллю»?',o:['спрощення приголосних','подовження приголосних','апостроф','правопис е-и'],a:1,e:'сіль → сіллю: в орудному відмінку м’який л подовжується між голосними.'},
+{t:'odd',q:'Знайди зайве: у якому слові пропущено е, а не и?',o:['с_ниця','ш_рокий','т_пло','ж_ття'],a:2,e:'тЕплий → тепло. В інших словах и: сИній, шИрше, жИти.'},
+{t:'bugs',q:'Знайди 2 помилки в реченні',w:['Висела','команда','отримала','шіснадцять','подарунків','від','Миколая'],bad:{0:'Весела',3:'шістнадцять'},e:'вЕсело → весела; шістнадцять — виняток, т пишемо.'},
+{t:'sent',q:'Встав правильно записані слова',s:'Миколай побажав усім ★ і ★ свят!',o:[['щасття','щастя'],['радісних','радістних']],a:['щастя','радісних'],e:'щастя — без подовження (перед т стоїть с); радісних — спрощення.'},
+{t:'mc',q:'Скільки помилок у реченні: «Святковий тиждень приніс радістні знаня»?',o:['жодної','одну','дві','три'],a:2,e:'Дві: радісні (спрощення) і знання (подовження). Святковий і тиждень записано правильно.'},
+{t:'bugs',q:'Останнє завдання! Знайди 2 помилки',w:['Під','ялинкою','лежали','маленкі','подарунки','для','сімї'],bad:{3:'маленькі',6:'сім’ї'},e:'маленькі — суфікс -еньк- з ь; сім’ї — апостроф після м перед ї.'}
+]}
+];
+const PRAISE=['Чудово!','Так тримати!','Супер!','Молодці!','Блискуче!','Влучно!'];
+const OOPS=['Майже!','Не біда, вчимося!','Ой, хуртовина заплутала!','Наступного разу вийде!'];
+const KEY='rizdvo-orfo-quest-v1',LIMIT=35*60*1000;
+let st={team:'',start:0,done:S.map(()=>({})),gifted:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.done){while(v.done.length<S.length)v.done.push({});v.gifted=v.gifted||[];st=v}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maxOf=t=>t.t==='gaps'?t.it.length:t.t==='sent'?t.a.length:t.t==='bugs'?Object.keys(t.bad).length:1;
+const pts=()=>st.done.reduce((s,d)=>s+Object.values(d).reduce((a,b)=>a+b,0),0);
+const total=S.reduce((s,x)=>s+x.tasks.reduce((a,t)=>a+maxOf(t),0),0);
+const giftSvg=(c,cls)=>`<svg class="${cls||''}" viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="40" width="72" height="52" rx="6" fill="${c}"/><rect x="8" y="28" width="84" height="18" rx="5" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="2"/><rect x="44" y="28" width="12" height="64" fill="#fff"/><path d="M50 28C36 6 18 14 28 26c6 6 22 2 22 2Zm0 0c14-22 32-14 22-2-6 6-22 2-22 2Z" fill="#fff" stroke="#e2c46a" stroke-width="2"/></svg>`;
+const elfSvg=(c,cls)=>`<svg class="${cls||''}" viewBox="0 0 100 110" aria-hidden="true" style="color:${c}"><use href="#elf"/></svg>`;
+let cur=-1,ti=0,sel=null,checked=false,timer=null;
+
+function bar(){$('tname').textContent=st.team||'Команда';$('stars').textContent=pts();$('gifts').textContent=st.gifted.length}
+function tick(){const left=Math.max(0,LIMIT-(Date.now()-st.start));const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+ const c=$('clock');c.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');c.classList.toggle('low',left<5*60000);
+ if(left<=0){clearInterval(timer);timer=null;if(!st.timeup){st.timeup=1;save();modal(`<h3>Час вийшов!</h3>${elfSvg('#1f8f5a','g')}<p>Дзвіночки продзвеніли — 35 хвилин минуло. Святий Миколай уже чекає, щоб вручити вам грамоту!</p><button class="btn" data-go="final">До грамоти</button>`)}}}
+function begin(){$('startbox').classList.add('hidden');$('bar').classList.remove('hidden');bar();if(!timer){tick();timer=setInterval(tick,1000)}showMap()}
+function views(v){['mapView','playView','finalView'].forEach(x=>$(x).classList.toggle('hidden',x!==v))}
+function showMap(){views('mapView');
+ $('stations').innerHTML=S.map((s,i)=>{const n=Object.keys(st.done[i]).length,N=s.tasks.length,got=st.gifted.includes(i);
+  return `<div class="stc ${got?'done':''}"><div class="top">${elfSvg(s.hat,'e')}<div><h3>Станція ${i+1}. ${s.name}</h3><div class="who">${s.elf}</div></div></div>
+  <div class="prog"><i style="width:${n/N*100}%"></i></div><div class="meta"><span>Завдань: ${n}/${N}</span><span>★ ${Object.values(st.done[i]).reduce((a,b)=>a+b,0)}</span></div>
+  <div class="gift">${giftSvg(s.gift[1],got?'':'lock')}<span>${got?'Отримано: ':'Подарунок: '}${s.gift[0]}</span></div>
+  <button class="btn ${got?'alt':''}" data-st="${i}">${n===0?'Розпочати':n<N?'Продовжити':'Переглянути ще раз'}</button></div>`}).join('');bar()}
+function openSt(i){cur=i;const s=S[i];views('playView');$('pElf').style.color=s.hat;$('pName').textContent='Станція '+(i+1)+'. '+s.name;$('pWho').textContent='Вас зустрічає '+s.elf;$('pRule').textContent=s.rule;
+ ti=s.tasks.findIndex((t,k)=>!(k in st.done[i]));if(ti<0)ti=0;renderTask();$('playView').scrollIntoView({behavior:'smooth'})}
+function dots(){const s=S[cur];$('dots').innerHTML=s.tasks.map((t,k)=>`<i class="${k in st.done[cur]?'d':''} ${k===ti?'c':''}" title="Завдання ${k+1}"></i>`).join('')}
+function renderTask(){dots();checked=false;const t=S[cur].tasks[ti];let h=`<p class="q"><small>Завдання ${ti+1} з ${S[cur].tasks.length}</small>${esc(t.q)}</p>`;
+ if(t.t==='gaps'){sel=t.it.map(()=>null);h+=t.it.map((it,k)=>{const o=it[3]||t.o;return `<div class="grow"><span class="word" id="w${k}">${wordHtml(it[0],null)}</span><span class="ch">${o.map(x=>`<button class="opt" data-g="${k}" data-v="${esc(x)}">${x==='—'?'нічого':esc(x)}</button>`).join('')}</span><span class="mark" id="m${k}"></span></div>`}).join('')}
+ else if(t.t==='mc'||t.t==='odd'){sel=null;h+=`<div class="opts">${t.o.map((x,k)=>`<button class="opt" data-c="${k}">${esc(x)}</button>`).join('')}</div>`}
+ else if(t.t==='sent'){sel=t.o.map(()=>null);let k=0;h+=`<div class="sent">${esc(t.s).split('★').map((p,j,a)=>p+(j<a.length-1?`<span class="ch">${t.o[j].map(x=>`<button class="opt" data-s="${j}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</span>`:'')).join('')}</div>`}
+ else if(t.t==='bugs'){sel=new Set();h+=`<div class="words">${t.w.map((x,k)=>`<button class="opt" data-b="${k}">${esc(x)}</button>`).join('')}</div>`}
+ h+=`<div class="acts"><button class="btn" id="chk" ${t.t==='bugs'?'':'disabled'}>Перевірити</button></div><div id="say"></div>`;
+ $('task').innerHTML=h}
+function wordHtml(w,v){const [a,b]=w.split('★');return esc(a)+`<span class="blank">${v&&v!=='—'?esc(v):'&nbsp;'}</span>`+esc(b)}
+function full(w,a){return w.replace('★',a==='—'?'':a)}
+function ready(){const t=S[cur].tasks[ti];return t.t==='bugs'||(Array.isArray(sel)?sel.every(x=>x!==null):sel!==null)}
+function check(){if(checked)return;checked=true;const t=S[cur].tasks[ti];let p=0,lines=[];const tk=document.querySelectorAll('#task .opt');tk.forEach(b=>b.disabled=true);
+ if(t.t==='gaps'){t.it.forEach((it,k)=>{const ok=sel[k]===it[1];if(ok)p++;document.querySelectorAll(`[data-g="${k}"]`).forEach(b=>{b.classList.remove('sel');if(b.dataset.v===it[1])b.classList.add('ok');else if(b.dataset.v===sel[k])b.classList.add('no')});
+   $('m'+k).className='mark '+(ok?'y':'n');$('m'+k).textContent=ok?'✓':'✗';$('w'+k).innerHTML=wordHtml(it[0],it[1]);lines.push(`<li><b class="${ok?'y':'n'}">${esc(full(it[0],it[1]))}</b> — ${esc(it[2])}</li>`)})}
+ else if(t.t==='mc'||t.t==='odd'){p=sel===t.a?1:0;tk.forEach(b=>{const k=+b.dataset.c;b.classList.remove('sel');if(k===t.a)b.classList.add('ok');else if(k===sel)b.classList.add('no')})}
+ else if(t.t==='sent'){t.a.forEach((a,j)=>{if(sel[j]===a)p++;document.querySelectorAll(`[data-s="${j}"]`).forEach(b=>{b.classList.remove('sel');if(b.dataset.v===a)b.classList.add('ok');else if(b.dataset.v===sel[j])b.classList.add('no')})})}
+ else if(t.t==='bugs'){let hit=0,fa=0;tk.forEach(b=>{const k=b.dataset.b,isBad=k in t.bad,m=sel.has(+k);b.classList.remove('sel');
+   if(isBad){if(m)hit++;b.classList.add(m?'ok':'no');b.insertAdjacentHTML('afterend',`<span class="fx">→ ${esc(t.bad[k])}</span>`)}else if(m){fa++;b.classList.add('no')}});p=Math.max(0,hit-fa);
+   if(fa)lines.push(`<li>Деякі позначені слова були написані правильно — уважніше!</li>`)}
+ const mx=maxOf(t),all=p===mx;st.done[cur][ti]=p;save();bar();
+ const s=S[cur],head=all?PRAISE[Math.floor(Math.random()*PRAISE.length)]:OOPS[Math.floor(Math.random()*OOPS.length)];
+ const last=ti===s.tasks.length-1;
+ $('say').innerHTML=`<div class="elfsay">${elfSvg(s.hat)}<div class="bub"><b class="${all?'y':'n'}">${s.elf}: ${head}</b> Зірочок: ${p} з ${mx}.${t.e?' '+esc(t.e):''}${lines.length?'<ul>'+lines.join('')+'</ul>':''}</div></div>`;
+ $('chk').outerHTML=`<button class="btn alt" id="nxt">${last?'Завершити станцію':'Далі →'}</button>`;$('nxt').focus({preventScroll:true})}
+function next(){const s=S[cur];
+ if(ti<s.tasks.length-1){ti++;renderTask();$('playView').scrollIntoView({behavior:'smooth'});return}
+ const nd=s.tasks.findIndex((t,k)=>!(k in st.done[cur]));if(nd!==-1){ti=nd;renderTask();return}
+ const sum=Object.values(st.done[cur]).reduce((a,b)=>a+b,0),mx=s.tasks.reduce((a,t)=>a+maxOf(t),0);
+ const first=!st.gifted.includes(cur);if(first){st.gifted.push(cur);save();bar()}
+ const left=S.length-st.gifted.length;
+ modal(`<h3>Святий Миколай дарує!</h3>${giftSvg(s.gift[1],'g')}<p><b>${s.gift[0]}</b> — вам за станцію «${s.name}».<br>Зібрано зірочок: <b>${sum} з ${mx}</b>.</p><p>${left?`Залишилось станцій: ${left}. Ельфи вже чекають!`:'Усі подарунки зібрано! Час отримати грамоту.'}</p><button class="btn" data-go="${left?'map':'final'}">${left?'До мапи':'До грамоти'}</button>`)}
+function modal(h){$('mbox').innerHTML=h;$('modal').classList.remove('hidden');const b=$('mbox').querySelector('button');if(b)b.focus()}
+function final(){views('finalView');if(timer){clearInterval(timer);timer=null}const p=pts(),pc=Math.round(p/total*100);
+ const msg=pc>=90?'Справжні майстри орфографії! Ельфи беруть вас у помічники.':pc>=70?'Чудовий результат! Ще трошки — і жодна завірюха не заплутає.':pc>=50?'Гарна робота! Перечитайте правила від ельфів і спробуйте ще раз.':'Хороший початок! Ельфи радять повторити правила — і вперед, по нові зірочки.';
+ const used=Math.min(LIMIT,Date.now()-st.start),mm=Math.floor(used/60000),ss=Math.floor(used/1000)%60;
+ $('cert').innerHTML=`<h2>Грамота від Святого Миколая</h2><div class="nm">${esc(st.team||'Наша команда')}</div><p>пройшла різдвяний квест «Орфографічна завірюха»</p>
+ <div class="big">${p} / ${total}</div><p>зірочок (${pc}%) · час: ${mm} хв ${String(ss).padStart(2,'0')} с</p><p><b>${msg}</b></p>
+ <table class="tbl"><thead><tr><th>Станція</th><th>Зірочки</th></tr></thead><tbody>${S.map((s,i)=>`<tr><td>${i+1}. ${s.name}</td><td>${Object.values(st.done[i]).reduce((a,b)=>a+b,0)} з ${s.tasks.reduce((a,t)=>a+maxOf(t),0)}</td></tr>`).join('')}</tbody></table>
+ <div class="glist">${S.map((s,i)=>`<div>${giftSvg(s.gift[1],st.gifted.includes(i)?'':'lock')}${s.gift[0]}</div>`).join('')}</div>
+ <div class="acts" style="justify-content:center"><button class="btn alt" id="toMap">До мапи станцій</button><button class="btn" id="reset">Почати спочатку</button></div>`;
+ $('finalView').scrollIntoView({behavior:'smooth'})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='startBtn'){st.team=$('team').value.trim();if(!st.start)st.start=Date.now();save();begin();$('mapView').scrollIntoView({behavior:'smooth'});return}
+ if(d.st!==undefined){openSt(+d.st);return}
+ if(b.id==='backBtn'){showMap();$('mapView').scrollIntoView({behavior:'smooth'});return}
+ if(b.id==='finishBtn'){final();return}
+ if(b.id==='toMap'){if(st.start&&!timer&&Date.now()-st.start<LIMIT){timer=setInterval(tick,1000)}showMap();return}
+ if(b.id==='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}else{b.dataset.sure=1;b.textContent='Точно? Натисніть ще раз'};return}
+ if(d.go){$('modal').classList.add('hidden');if(d.go==='final')final();else{showMap();$('mapView').scrollIntoView({behavior:'smooth'})}return}
+ if(b.id==='chk'){check();return}
+ if(b.id==='nxt'){next();return}
+ if(checked)return;
+ if(d.g!==undefined){const k=+d.g;sel[k]=d.v;document.querySelectorAll(`[data-g="${k}"]`).forEach(x=>x.classList.toggle('sel',x===b));$('w'+k).innerHTML=wordHtml(S[cur].tasks[ti].it[k][0],d.v)}
+ else if(d.c!==undefined){sel=+d.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('sel',x===b))}
+ else if(d.s!==undefined){sel[+d.s]=d.v;document.querySelectorAll(`[data-s="${d.s}"]`).forEach(x=>x.classList.toggle('sel',x===b))}
+ else if(d.b!==undefined){const k=+d.b;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel')}
+ const c=$('chk');if(c)c.disabled=!ready()});
+$('team').addEventListener('keydown',e=>{if(e.key==='Enter')$('startBtn').click()});
+if(st.start){$('team').value=st.team;$('startBtn').textContent='Продовжити квест';if(Date.now()-st.start<LIMIT)begin();else{$('startbox').classList.add('hidden');$('bar').classList.remove('hidden');bar();tick();final()}}
+}
+</script>
+</body>
+</html>
